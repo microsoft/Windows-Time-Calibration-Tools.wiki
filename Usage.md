@@ -1,0 +1,9 @@
+# Usage
+
+## Compare OS time to remote NTP Time Server
+* Gather local time samples - OsTimeSampler 1000 3600 > local.csv
+* Gather the remote time samples - NtpSampler NtpServer 1000 3600 > ntpserver.csv
+* Wait for the sampling to complete (3600 seconds)
+* Correlate the samples - TimeSampleCorrelation.exe local.csv ntpserver.csv 0 > raw.csv
+* [Optional] Filter the data - MedianFilter 2 30 < raw.csv > filtered.csv
+
